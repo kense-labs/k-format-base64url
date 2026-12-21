@@ -8,5 +8,12 @@ fn main() {
     var raw = str(""); let s = "|\n,\r\n\x00"; assert(format_base64url::encode_url(s, true, 4, raw, row, col) == 0 && row == 2);
     assert(format_base64url::decode_url(raw, true, true, out, row, col) == 0 && out[3..] == s);
     var pad_out = str(""); assert(format_base64url::decode_url("YQ==", true, false, pad_out, row, col) == 0 && pad_out[..] == "a");
+    var big64: u8[65] = [65; 65]; var b64e: u8[>..] = []; var b64d: u8[>..] = []; var bl = 0; var bc = 0;
+    assert(format_base64url::encode_url(big64[..], true, 0, b64e, bl, bc) == 0);
+    assert(format_base64url::decode_url(b64e[..], true, false, b64d, bl, bc) == 0 && b64d[..] == big64[..]);
+    b64d.clear(); assert(format_base64url::decode_url(b64e[..], true, true, b64d, bl, bc) == 0 && b64d[..] == big64[..]);
+    b64e[10] = 33; assert(format_base64url::decode_url(b64e[..], true, false, b64d, bl, bc) == 1);
+    assert(format_base64url::decode_url("A=", true, false, b64d, bl, bc) == 2 && format_base64url::decode_url("AA=A", true, false, b64d, bl, bc) == 2 && format_base64url::decode_url("AB==", true, false, b64d, bl, bc) == 3);
+    assert(format_base64url::decode_url("A\r\n=", true, true, b64d, bl, bc) == 2 && format_base64url::decode_url("AA=A", true, true, b64d, bl, bc) == 2 && format_base64url::decode_url("!", true, true, b64d, bl, bc) == 1 && format_base64url::decode_url("AB==", true, true, b64d, bl, bc) == 3);
     print("E2E OK");
 }
