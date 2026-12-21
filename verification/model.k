@@ -16,4 +16,7 @@ fn main() {
         }
         law(k, valid, rc == 0, ok); k += 1;
     } } }
+    var np: u8[>..] = []; format_base64url::encode_nopad("\xfb\xff", np);
+    var npd: u8[>..] = []; let nok = format_base64url::decode_nopad(np[..], npd);
+    law(k, true, nok, np[..] == "-_8" && npd[..] == "\xfb\xff" && format_base64url::encoded_len(2, false) == 3 && format_base64url::decoded_max_len(4) == 3 && format_base64url::is_valid_base64url(np[..], false, false));
 }

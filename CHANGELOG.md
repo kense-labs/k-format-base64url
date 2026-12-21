@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-base64url` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `encoded_len`, `decoded_max_len`, `encode_nopad`, `decode_nopad`, and `is_valid_base64url`.
+
+### Changed
+- Avoided temporary buffer copy in `encode_url` when `wrap == 0`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
