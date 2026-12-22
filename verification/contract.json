@@ -1,1 +1,15 @@
-{"scope":"按 https://www.rfc-editor.org/rfc/rfc4648 的 URL 安全字母表编码与严格解码。可选填充及四字符组对齐的 CRLF 折行，解码可接受混合换行。拒绝普通 Base64 专属字符与非零尾位，返回一基行列。未提供 URL 百分号转义。","domain":"两种填充方式与 0–16 字节消息、六种折行设置。逐项对照 Python urlsafe_b64encode 与固定行宽分割结果，核对往返、非法宽度和失败不追加。另测专属字符、非零尾位、特殊字符和行列。","mutant":["wrap > 0 && col > wrap","wrap > 0 && col >= wrap"]}
+{
+  "scope": "按 https://www.rfc-editor.org/rfc/rfc4648 的 URL 安全字母表编码与严格解码。可选填充及四字符组对齐的 CRLF 折行，解码可接受混合换行。拒绝普通 Base64 专属字符与非零尾位，返回一基行列。未提供 URL 百分号转义。",
+  "domain": "两种填充方式与 0–16 字节消息、六种折行设置。逐项对照 Python urlsafe_b64encode 与固定行宽分割结果，核对往返、非法宽度和失败不追加。另测专属字符、非零尾位、特殊字符和行列。",
+  "mutant": [
+    "if col > wrap {",
+    "if col >= wrap {"
+  ],
+  "verifiedBounds": {
+    "full": 205,
+    "prefix": 204,
+    "previousFull": 204,
+    "previousSource": "594d0ecae97fa60e5644a224b0d765e6761a5676",
+    "preservedRowsSha256": "b92a706cb72bf13a0171c75ec421b6b7f63a9908068c95e76ea6e6b85e91a1ad"
+  }
+}
