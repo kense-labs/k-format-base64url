@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `594d0ecae97fa60e5644a224b0d765e6761a5676`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `41f591242111b2cf47d9d6fc3ea084c027cdfc41`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按 https://www.rfc-editor.org/rfc/rfc4648 的 URL 安全字母表编码与严格解码。可选填充及四字符组对齐的 CRLF 折行，解码可接受混合换行。拒绝普通 Base64 专属字符与非零尾位，返回一基行列。未提供 URL 百分号转义。
-- [独立判据及枚举](model.k) 生成 204 个观察值，期望为真的有 136 个，为假的有 68 个。
+- [独立判据及枚举](model.k) 生成 205 个观察值，期望为真的有 137 个，为假的有 68 个。
 - 输入边界为两种填充方式与 0–16 字节消息、六种折行设置。逐项对照 Python urlsafe_b64encode 与固定行宽分割结果，核对往返、非法宽度和失败不追加。另测专属字符、非零尾位、特殊字符和行列。
-- 契约文件 SHA-256 为 `09132af6144b5b2dd31a80a3b0f207cc48d996a59a6743955ef642bdcd1d55b7`。
+- 契约文件 SHA-256 为 `da3badeda6416f971dfc175fe9f9d054309b3a4ed0f3c0232974a42b28a80f67`。
 
 ## 结果
 
 ```text
-states: 407 generated, 204 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=203 Evaluate=203
-VERDICT: PASS
 states: 409 generated, 205 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=204 Evaluate=204
+VERDICT: PASS
+states: 411 generated, 206 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=205 Evaluate=205
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `wrap > 0 && col > wrap` 改为 `wrap > 0 && col >= wrap` 后，第 7 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if col > wrap {` 改为 `if col >= wrap {` 后，第 7 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
